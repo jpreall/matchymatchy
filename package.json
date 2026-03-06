@@ -1,0 +1,23 @@
+{
+  "name": "matchymatchy",
+  "version": "1.0.0",
+  "description": "Static browser app for affine landmark alignment between two large histology OME-TIFF images.",
+  "main": "app.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  },
+  "dependencies": {
+    "geotiff": "^3.0.4"
+  }
+}

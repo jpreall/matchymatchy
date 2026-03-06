@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Histology Affine Aligner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <h1>The Matchy Matchy Game</h1>
+          <p>Load fixed (H&amp;E) and moving (fluorescence) OME-TIFF images, pick landmark pairs, solve affine alignment, and export JSON.</p>
+        </div>
+        <div class="actions">
+          <button id="solveBtn" disabled>Solve Affine</button>
+          <button id="exportBtn" disabled>Export JSON</button>
+          <button id="resetBtn">Reset Points</button>
+        </div>
+      </header>
+
+      <section class="inputs card">
+        <label>Fixed image (target)
+          <input id="fixedInput" type="file" accept=".tif,.tiff,.ome.tif,.ome.tiff" />
+        </label>
+        <label>Moving image (to transform)
+          <input id="movingInput" type="file" accept=".tif,.tiff,.ome.tif,.ome.tiff" />
+        </label>
+        <p class="meta">
+          Sample data:
+          <a href="https://cf.10xgenomics.com/supp/xenium/analysis-guide-images/morphology_he-shlee.png" target="_blank" rel="noopener noreferrer">Fixed image (H&amp;E)</a>
+          |
+          <a href="https://cf.10xgenomics.com/supp/xenium/analysis-guide-images/morphology_mip.ome.3.invert.tif" target="_blank" rel="noopener noreferrer">Moving image (fluorescence)</a>
+        </p>
+        <div class="pair-controls">
+          <button id="addPairBtn" disabled>Add Landmark Pair</button>
+          <button id="removePairBtn" disabled>Remove Selected Pair</button>
+          <span id="pairStatus">Load both images to start.</span>
+        </div>
+      </section>
+
+      <section class="viewers">
+        <article class="card viewer-card">
+          <h2>Fixed (H&amp;E)</h2>
+          <canvas id="fixedCanvas" width="900" height="600"></canvas>
+          <p id="fixedMeta" class="meta"></p>
+        </article>
+
+        <article class="card viewer-card">
+          <h2>Moving (Fluorescence)</h2>
+          <canvas id="movingCanvas" width="900" height="600"></canvas>
+          <p id="movingMeta" class="meta"></p>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="card">
+          <h2>Landmark Pairs</h2>
+          <div id="pairsList" class="pairs-list"></div>
+        </article>
+        <article class="card">
+          <h2>Overlay Preview</h2>
+          <label class="alpha-label">Moving alpha: <input id="alphaSlider" type="range" min="0" max="1" step="0.05" value="0.5" /></label>
+          <canvas id="overlayCanvas" width="900" height="600"></canvas>
+          <pre id="resultText" class="result"></pre>
+        </article>
+      </section>
+    </main>
+
+    <script src="vendor/geotiff.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,242 @@
+:root {
+  --bg-top: #2a2a29;
+  --bg-bottom: #1c1c1c;
+  --surface: #262626;
+  --surface-2: #202020;
+  --line: #3f3f3f;
+  --line-soft: #4a4a4a;
+  --text: #f0e7d5;
+  --muted: #cfc6b5;
+  --link: #ffcc00;
+  --link-hover: #ffeb9b;
+  --accent: #7faa2a;
+  --accent-hover: #6f9622;
+  --warn: #de7461;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font: 14px/1.5 "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: linear-gradient(var(--bg-top), var(--bg-bottom)) fixed;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+.app {
+  width: min(1840px, 95vw);
+  margin: 0 auto 2rem;
+  padding-top: 88px;
+}
+
+.topbar {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 0.9rem 2.5vw;
+  margin-bottom: 0;
+  background: #353535;
+  border-bottom: 4px solid #434343;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: #e8e8e8;
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.55rem;
+}
+
+p {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+}
+
+.card {
+  background: linear-gradient(#2c2c2c, #252525);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.85rem;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.35);
+}
+
+.inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.8rem;
+  align-items: end;
+  margin-bottom: 0.9rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: #ddd4c4;
+}
+
+input[type="file"],
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+.actions,
+.pair-controls {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+button {
+  border: 1px solid #5d910b;
+  border-radius: 7px;
+  background: linear-gradient(#93bd20, #659e10);
+  color: #ffffff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.45);
+  padding: 0.45rem 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: linear-gradient(#7faa2a, #567f12);
+  border-color: #527f0e;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.viewers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 0.8rem;
+}
+
+canvas {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: #101010;
+  image-rendering: auto;
+  touch-action: none;
+}
+
+.meta {
+  font-size: 0.8rem;
+}
+
+.pairs-list {
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.pair-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.45rem;
+  font-size: 0.85rem;
+}
+
+.pair-row.selected {
+  background: #363a2a;
+}
+
+.pair-row:last-child {
+  border-bottom: none;
+}
+
+.alpha-label {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.result {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  background: #191919;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.5rem;
+  min-height: 110px;
+  color: #e7decb;
+}
+
+.error {
+  color: var(--warn);
+}
+
+@media (max-width: 1200px) {
+  .inputs,
+  .viewers,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    position: static;
+    border-bottom-width: 1px;
+    padding: 0.85rem;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .app {
+    padding-top: 0;
+    margin-top: 0.5rem;
+  }
+}

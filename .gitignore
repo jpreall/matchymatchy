@@ -1,0 +1,9 @@
+# Local artifacts and dependencies
+.DS_Store
+node_modules/
+output/
+test-results/
+
+# Large sample files (do not host in repo)
+test/he-registered-to-dapi-shlee.tif
+test/morphology_mip.ome.3.invert.tif
